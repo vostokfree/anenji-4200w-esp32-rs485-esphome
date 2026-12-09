@@ -1,0 +1,11 @@
+# Credentials and local ESPHome state
+**/secrets.yaml
+**/.esphome/
+**/.pioenvs/
+**/.piolibdeps/
+**/platformio.ini
+.env
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
