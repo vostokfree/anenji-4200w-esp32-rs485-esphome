@@ -2,7 +2,7 @@
 
 **Практичний гайд із підтвердженої робочої збірки.** Зовнішній RJ45 інвертора **Anenji 4200 W / 24 V** підключено до ESP32 через перетворювач V1264 TTL–RS485. Дані надходять локально по Wi-Fi в Home Assistant, без хмари виробника. Стандартний Wi-Fi-модуль інвертора можна залишити на місці.
 
-[**English quick guide**](README.en.md) · [Як опублікувати на GitHub](docs/publishing.md) · [Схема/електробезпека](docs/wiring.md) · [Регістри Modbus](docs/modbus-registers.md) · [Діагностика](docs/troubleshooting.md) · [Home Assistant](docs/home-assistant.md)
+[**English quick guide**](README.en.md) · [Схема/електробезпека](docs/wiring.md) · [Регістри Modbus](docs/modbus-registers.md) · [Діагностика](docs/troubleshooting.md) · [Home Assistant](docs/home-assistant.md)
 
 ![Схема підключення ESP32 — V1264 — RJ45 Anenji](docs/wiring.svg)
 
