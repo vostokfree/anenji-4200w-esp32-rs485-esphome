@@ -1,0 +1,95 @@
+# ESPHome packages merge this Anenji (inverter-only) configuration with JK BMS v19 BLE.
+# Keep anenji-4200-rs485.yaml alongside this file in the ESPHome configuration folder.
+# Read-only for inverter; BMS charging/discharging/balancer switches are included
+# because they were used in the tested project. NEVER use them casually when the
+# battery is powering essential loads; disabling discharge can cut all AC output.
+packages:
+  inverter: !include anenji-4200-rs485.yaml
+
+substitutions:
+  node_name: anenji-jk-bms-monitor
+  friendly_name: "Anenji 4200 + JK BMS"
+
+external_components:
+  - source: github://syssi/esphome-jk-bms@main
+    refresh: 1d
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
+ble_client:
+  - mac_address: !secret bms_mac_address
+    id: client0
+
+jk_bms_ble:
+  - ble_client_id: client0
+    protocol_version: JK02_32S  # Confirmed for the v19 BMS used in this project
+    throttle: 5s
+    id: bms0
+
+sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    total_voltage:
+      name: "BMS Total Voltage"
+    current:
+      name: "BMS Current"
+    power:
+      name: "BMS Power"
+    state_of_charge:
+      name: "BMS SOC"
+    delta_cell_voltage:
+      name: "BMS Cell Delta"
+    cell_voltage_1:
+      name: "BMS Cell 1"
+    cell_voltage_2:
+      name: "BMS Cell 2"
+    cell_voltage_3:
+      name: "BMS Cell 3"
+    cell_voltage_4:
+      name: "BMS Cell 4"
+    cell_voltage_5:
+      name: "BMS Cell 5"
+    cell_voltage_6:
+      name: "BMS Cell 6"
+    cell_voltage_7:
+      name: "BMS Cell 7"
+    cell_voltage_8:
+      name: "BMS Cell 8"
+    temperature_sensor_1:
+      name: "BMS Temperature 1"
+    temperature_sensor_2:
+      name: "BMS Temperature 2"
+    mosfet_temperature:
+      name: "BMS MOSFET Temperature"
+    balancing_current:
+      name: "BMS Balancing Current"
+
+binary_sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    balancing:
+      name: "BMS Balancing"
+    online_status:
+      name: "BMS Online"
+
+text_sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    hardware_version:
+      name: "BMS Hardware Version"
+    software_version:
+      name: "BMS Software Version"
+    errors:
+      name: "BMS Errors"
+
+switch:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    charging:
+      name: "BMS Дозвіл заряду"
+    discharging:
+      name: "BMS Дозвіл розряду"
+    balancer:
+      name: "BMS Дозвіл балансування"

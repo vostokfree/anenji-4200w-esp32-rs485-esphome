@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="730" viewBox="0 0 1520 730" role="img" aria-labelledby="title desc">
+<title id="title">Field-tested wiring Anenji 4200W ESP32 via V1264 RS485</title>
+<desc id="desc">ESP32 GPIO16 to V1264 TXD, GPIO17 to V1264 RXD, 3V3 to VCC, GND to GND. V1264 A to Anenji RJ45 pin 2 A; V1264 B to Anenji RJ45 pin 1 B. ESPHome tx_pin GPIO16 rx_pin GPIO17, Modbus address 02 at 9600 8N1.</desc>
+<defs><style>
+ text{font-family:DejaVu Sans,Arial,sans-serif;fill:#192b39}
+ .head{font-size:30px;font-weight:700}.sub{font-size:18px;fill:#596b78}
+ .card{fill:#fff;stroke:#b7c6ce;stroke-width:2}.cardhead{font-size:24px;font-weight:bold}
+ .row{font-size:20px;font-weight:600}.small{font-size:15px;fill:#647482}.line{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+ .code{font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700}
+ </style></defs>
+<rect width="1520" height="730" fill="#f5f8fa"/>
+<text x="60" y="65" class="head">ANENJI 4200 W / 24 V → ESP32 + V1264 → Home Assistant</text>
+<text x="60" y="102" class="sub">Схема, з якою фактично отримано правильні дані Modbus RTU • RJ45 інвертора — RS485, НЕ Ethernet</text>
+<rect x="45" y="140" width="390" height="400" rx="18" class="card"/>
+<rect x="545" y="140" width="400" height="400" rx="18" class="card"/>
+<rect x="1090" y="140" width="390" height="400" rx="18" class="card"/>
+<text x="85" y="190" class="cardhead">ESP32 (ESP-WROOM-32)</text>
+<text x="590" y="190" class="cardhead">V1264 RS485_TTL</text>
+<text x="1135" y="190" class="cardhead">Anenji RJ45 RS485</text>
+<!-- connector rows / user supplied working mapping -->
+<text x="82" y="252" class="row">GPIO16  (tx_pin)</text>
+<text x="82" y="323" class="row">GPIO17  (rx_pin)</text>
+<text x="82" y="394" class="row">3V3</text>
+<text x="82" y="465" class="row">GND</text>
+<text x="590" y="252" class="row">TXD</text>
+<text x="590" y="323" class="row">RXD</text>
+<text x="590" y="394" class="row">VCC</text>
+<text x="590" y="465" class="row">GND</text>
+<path d="M 325 244 H 545" class="line" stroke="#c66c1a"/>
+<path d="M 325 315 H 545" class="line" stroke="#337cbd"/>
+<path d="M 325 386 H 545" class="line" stroke="#b23333"/>
+<path d="M 325 457 H 545" class="line" stroke="#424e56"/>
+<circle cx="325" cy="244" r="6" fill="#c66c1a"/><circle cx="325" cy="315" r="6" fill="#337cbd"/>
+<circle cx="325" cy="386" r="6" fill="#b23333"/><circle cx="325" cy="457" r="6" fill="#424e56"/>
+<!-- RS485 two wires -->
+<text x="800" y="265" class="row">A</text><text x="800" y="370" class="row">B</text>
+<path d="M 945 258 H 1090" class="line" stroke="#18a17d"/>
+<path d="M 945 363 H 1090" class="line" stroke="#6c65b7"/>
+<text x="1135" y="265" class="row">Pin 2 : A</text>
+<text x="1135" y="370" class="row">Pin 1 : B</text>
+<text x="594" y="511" class="small">Живлення 3,3 В — згідно зі специфікацією ревізії</text>
+<text x="1135" y="415" class="small">Pin 7/8 не використані</text>
+<!-- bottom status note -->
+<rect x="45" y="560" width="1435" height="122" rx="16" fill="#e9f2f8" stroke="#d3e1e8"/>
+<text x="75" y="602" class="code">ESPHome: tx_pin: GPIO16   |   rx_pin: GPIO17</text>
+<text x="75" y="638" class="code">Modbus RTU: 9600 baud · 8N1 · slave ID 0x02 (пункт 25) · FC03</text>
+<text x="75" y="664" class="small">Лише перевірена збірка автора. Інші модулі можуть вимагати TX→RXD, RX←TXD; перевіряйте сигнали перед монтажем.</text>
+</svg>
